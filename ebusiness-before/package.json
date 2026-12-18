@@ -1,0 +1,20 @@
+{
+  "name": "ebusiness-before",
+  "version": "0.1.0",
+  "private": true,
+  "description": "电子商务商城前台",
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build"
+  },
+  "dependencies": {
+    "echarts": "^5.6.0",
+    "element-plus": "^2.14.10",
+    "vue": "^3.5.48",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "@vue/cli-plugin-babel": "^5.0.9",
+    "@vue/cli-service": "^5.0.9"
+  }
+}
