@@ -4,7 +4,7 @@
     <div v-if="shop.orders.length">
       <article v-for="order in shop.orders" :key="order.id" class="order-card glass-panel">
         <div class="order-head"><div><strong>订单编号：{{ order.id }}</strong><small>{{ formatDate(order.createdAt) }}</small></div><span class="status-pill">{{ order.status }}</span></div>
-        <div class="order-items"><template v-for="item in order.items.slice(0,4)" :key="item.productId"><img :src="item.image" :alt="item.name" :title="item.name" /></template><span v-if="order.items.length>4" style="color:#c5c8dd;font-size:11px">+{{ order.items.length-4 }} 件</span></div>
+        <div class="order-items"><template v-for="item in order.items.slice(0,4)" :key="item.productId"><img :src="item.image" :alt="item.name" :title="item.name" /></template><span v-if="order.items.length>4" style="color:#4b6488;font-size:11px">+{{ order.items.length-4 }} 件</span></div>
         <div class="order-bottom"><span>{{ order.items.length }} 种商品</span><span>合计 <strong>{{ currency(order.total) }}</strong></span><router-link class="text-link" :to="`/orders/${order.id}`">订单详情 <span>→</span></router-link></div>
       </article>
     </div>

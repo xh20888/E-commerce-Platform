@@ -47,8 +47,8 @@ const categories = [
 ]
 </script>
 <style scoped>
-.newsletter { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:30px 34px; margin-top:8px; background:linear-gradient(110deg,rgba(150,133,243,.2),rgba(255,255,255,.1)); }
-.newsletter h2 { margin:10px 0 7px; font-size:22px; }
-.newsletter p { margin:0; color:#d0d3e7; font-size:12px; }
+.newsletter { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:30px 34px; margin-top:8px; background:linear-gradient(110deg,rgba(171,154,255,.16),rgba(255,255,255,.55)); }
+.newsletter h2 { margin:10px 0 7px; font-size:22px; color:#213d62; }
+.newsletter p { margin:0; color:#4b6488; font-size:12px; }
 @media(max-width:600px){.newsletter{align-items:flex-start;flex-direction:column;padding:24px}.newsletter h2{font-size:19px}}
 </style>

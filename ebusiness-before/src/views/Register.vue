@@ -1,6 +1,6 @@
 <template>
   <section class="auth-layout">
-    <div class="auth-intro"><div class="eyebrow">JOIN THE CLUB</div><h1>让灵感<br /><span style="color:#8be8d7">从此有迹可循。</span></h1><p>创建账户，收藏你的心动清单。每一次探索，都成为更懂自己的生活提案。</p><div class="hero-note"><strong>CURATED GOODS<br />FOR YOUR EVERYDAY</strong></div></div>
+    <div class="auth-intro"><div class="eyebrow">JOIN THE CLUB</div><h1>让灵感<br /><span style="color:#1e7a6a">从此有迹可循。</span></h1><p>创建账户，收藏你的心动清单。每一次探索，都成为更懂自己的生活提案。</p><div class="hero-note"><strong>CURATED GOODS<br />FOR YOUR EVERYDAY</strong></div></div>
     <form class="auth-card glass-panel" @submit.prevent="submit"><h2>创建账户</h2><p class="auth-subtitle">加入 AURORA 霓光集</p>
       <div v-if="message" class="form-message">{{ message }}</div>
       <div class="field"><label for="register-name">昵称</label><input id="register-name" v-model.trim="form.name" autocomplete="name" placeholder="你希望如何称呼你？" required /></div>

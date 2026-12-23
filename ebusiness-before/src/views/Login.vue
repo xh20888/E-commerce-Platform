@@ -1,6 +1,6 @@
 <template>
   <section class="auth-layout">
-    <div class="auth-intro"><div class="eyebrow">WELCOME BACK</div><h1>再次遇见<br /><span style="color:#bdb1ff">喜欢的生活。</span></h1><p>登录 AURORA，继续探索精选好物，查看订单动态，把心动灵感收藏起来。</p><div class="hero-note"><strong>YOUR DAILY<br />DOSE OF INSPIRATION</strong></div></div>
+    <div class="auth-intro"><div class="eyebrow">WELCOME BACK</div><h1>再次遇见<br /><span style="color:#5a79a8">喜欢的生活。</span></h1><p>登录 AURORA，继续探索精选好物，查看订单动态，把心动灵感收藏起来。</p><div class="hero-note"><strong>YOUR DAILY<br />DOSE OF INSPIRATION</strong></div></div>
     <form class="auth-card glass-panel" @submit.prevent="submit"><h2>欢迎回来</h2><p class="auth-subtitle">登录你的 AURORA 账户</p>
       <div v-if="message" class="form-message">{{ message }}</div>
       <div class="field"><label for="login-account">邮箱 / 手机号 / 用户名</label><input id="login-account" v-model.trim="account" autocomplete="username" placeholder="请输入账号" required /></div>

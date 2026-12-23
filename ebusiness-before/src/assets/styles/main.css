@@ -301,3 +301,121 @@ button { color: inherit; }
 }
 .image-fallback { position: absolute; inset: 0; display: grid; place-content: center; background: radial-gradient(circle at 35% 25%,rgba(194,181,255,.25),rgba(255,255,255,.04)); color: #f4f0ff; text-align: center; font-family: Georgia,serif; font-size: 27px; letter-spacing: .18em; }
 .image-fallback small { margin-top: 6px; color: #c4c2dc; font-family: 'DM Sans',sans-serif; font-size: 8px; letter-spacing: .2em; }
+
+/* ==========================================================================
+   背景替换 · Glassmorphism 山景主题（覆盖上方深色主题）
+   背景提取自 https://atlas.gongfpp.icu/styles/glassmorphism/
+   glassmorphism-bg.jpg 已包含 linear-gradient(#adc3d922,#607c9b44) 叠加
+   想换回深色主题，删除本区块即可；想改用原始素材，见文件末尾注释
+   ========================================================================== */
+:root {
+  color: #213d62;
+  background: #19395b;
+  --ink: #213d62;
+  --muted: #4b6488;
+  --soft: #7089aa;
+  --line: rgba(255,255,255,.62);
+  --glass: #edf3f7b5;
+  --glass-strong: #f6f9fcd9;
+  --accent: #5a79a8;
+  --accent-2: #3f86b5;
+  --shadow: 0 18px 46px rgba(16,36,64,.18);
+}
+html { background: #19395b; }
+body { background: linear-gradient(#19395b,#152b4e); color: var(--ink); }
+
+/* 主背景：山景照片铺满视口并固定，长列表滚动时不会拉伸变形 */
+.store-app {
+  background: linear-gradient(rgba(237,243,247,.24),rgba(237,243,247,.14)),
+              url('./glassmorphism-bg.jpg') center 30% / cover fixed no-repeat,
+              linear-gradient(#19395b,#152b4e);
+}
+.ambient { display: none; }
+
+/* 玻璃材质：18px 模糊 + 71% 浅蓝白填充 + 白描边 + 顶部内高光 */
+.glass-panel {
+  background: var(--glass);
+  border: 1px solid #ffffff70;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow), inset 0 1px 0 #ffffffa8;
+}
+.site-header {
+  background: var(--glass);
+  border: 1px solid #ffffff70;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.site-footer { background: rgba(255,255,255,.2); border-top-color: rgba(255,255,255,.55); }
+
+/* 文字：浅底改深色，保证对比度 */
+.brand-mark,.brand-copy small,.main-nav a,.header-actions a,.footer-inner strong span,
+.footer-inner small,.mobile-menu,.mobile-nav a,.eyebrow,.text-link,.hero-copy p,
+.hero-note,.hero-glass-label small,.value-icon,.product-category,.product-bottom del,
+.detail-description,.spec-list li,.field label,.summary-total span,.order-bottom strong,
+.auth-intro p,.auth-switch a,.empty-icon,.checkout-items small,.auth-card .auth-subtitle {
+  color: var(--muted);
+}
+.brand-mark,.main-nav a:hover,.main-nav .router-link-active,.header-actions a:hover,
+.mobile-menu,.mobile-nav a,.search-box input,.select-control,.secondary-button,
+.field input,.field textarea,.detail-price strong,.summary-total strong,
+.order-bottom strong,.not-found h2 { color: var(--ink); }
+.hero-copy h1 em { color: #6b83bd; }
+.eyebrow::before { background: var(--accent-2); }
+.text-link span { color: var(--accent-2); }
+.product-category,.value-icon,.empty-icon,.auth-switch a,.eyebrow { color: #4a6a99; }
+.filter-group label,.filter-option { color: var(--muted); }
+.filter-option.active { color: var(--ink); }
+.filter-clear { color: var(--accent-2); }
+.hero-note strong { color: var(--ink); }
+.footer-inner small,.product-bottom del { color: var(--soft); }
+.category-tile em { color: rgba(33,61,98,.13); }
+.rating-line { color: #a97612; }
+.not-found strong { color: rgba(33,61,98,.16); }
+.detail-price strong,.summary-total strong,.order-bottom strong { color: #2f5689; }
+
+/* 二级面板与描边 */
+.value-item,.quick-add,.product-media,.search-box,.select-control,.field input,
+.field textarea,.quantity-control,.hero-glass-label { background: rgba(255,255,255,.5); }
+.value-item { background: var(--glass); border-color: #ffffff70; }
+.product-card,.category-tile { background: var(--glass); }
+.product-card:hover { background: var(--glass-strong); border-color: #fff; }
+.product-media { background: rgba(255,255,255,.45); }
+.category-tile { background: linear-gradient(135deg,rgba(171,154,255,.2),rgba(255,255,255,.55)); }
+.category-tile:nth-child(2) { background: linear-gradient(135deg,rgba(70,208,189,.18),rgba(255,255,255,.55)); }
+.category-tile:nth-child(3) { background: linear-gradient(135deg,rgba(242,164,186,.18),rgba(255,255,255,.55)); }
+.category-tile:nth-child(4) { background: linear-gradient(135deg,rgba(244,188,115,.18),rgba(255,255,255,.55)); }
+.secondary-button { background: rgba(255,255,255,.55); }
+.danger-button { color: #a33b53; background: rgba(255,95,118,.14); border-color: rgba(190,80,105,.35); }
+.header-login,.icon-link,.search-box,.quantity-control,.quick-add,.field input,
+.field textarea,.select-control,.info-block,.spec-list li { border-color: rgba(255,255,255,.85); }
+.filter-group,.cart-row,.order-head,.detail-price,.summary-total,.profile-stats,
+.site-footer,.glass-panel::before { border-color: rgba(33,61,98,.14); }
+.glass-panel::before { background: linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent); }
+.field input:focus,.field textarea:focus { background: rgba(255,255,255,.85); border-color: #6b8fc4; }
+.search-box input::placeholder,.field input::placeholder,.field textarea::placeholder { color: #8a9ab4; }
+.status-pill { color: #1e7a6a; background: rgba(123,231,213,.18); border-color: rgba(60,160,140,.3); }
+.form-message { color: #a33b53; }
+.form-success { color: #1e7a6a; border-color: rgba(60,160,140,.35); }
+.success-mark { color: #1e7a6a; background: rgba(123,231,213,.18); border-color: rgba(60,160,140,.4); }
+.image-fallback { color: #3d5c85; background: radial-gradient(circle at 35% 25%,rgba(255,255,255,.65),rgba(210,222,240,.5)); }
+.image-fallback small { color: var(--muted); }
+.hero-orb { border-color: rgba(255,255,255,.8); background: radial-gradient(circle at 35% 28%,rgba(255,255,255,.6),rgba(162,142,246,.16) 40%,rgba(41,205,187,.1) 70%,transparent 71%); box-shadow: inset 0 1px 45px rgba(255,255,255,.45),0 0 70px rgba(138,124,255,.14); }
+
+/* 直接落在照片上的标题，加浅色光晕保证深山区域也读得清 */
+.page-heading h1,.page-heading h2,.section-head h2,.section-head p,.eyebrow,
+.text-link,.hero-note,.footer-inner strong,.footer-inner p,.footer-links {
+  text-shadow: 0 1px 10px rgba(255,255,255,.75);
+}
+
+/* 不支持 backdrop-filter 时的降级 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel,.site-header { background: #edf3f7f2; }
+}
+@media (max-width: 720px) {
+  .store-app { background-attachment: scroll, scroll; }
+}
+/* 备选：改用站点原始素材（1600×533 横图）自行叠加渐变时，把 .store-app 换成：
+   background: linear-gradient(#adc3d922,#607c9b44),
+               url('./mountains-original.webp') center / cover fixed no-repeat;
+   ========================================================================== */

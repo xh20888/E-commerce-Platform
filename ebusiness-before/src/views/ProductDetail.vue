@@ -6,7 +6,7 @@
       <div class="detail-copy">
         <div class="eyebrow">{{ product.category }} · AURORA SELECT</div><h1>{{ product.name }}</h1><p class="lead">{{ product.subtitle }}</p>
         <div class="detail-price"><strong>{{ currency(product.price) }}</strong><del>{{ currency(product.originalPrice) }}</del><span class="status-pill">{{ product.tag }}</span></div>
-        <div class="rating-line">★★★★★ <span style="color:#d4d6e8;margin-left:7px">{{ product.rating }} · {{ product.reviews }} 条精选评价</span></div>
+        <div class="rating-line">★★★★★ <span style="color:#4b6488;margin-left:7px">{{ product.rating }} · {{ product.reviews }} 条精选评价</span></div>
         <p class="detail-description">{{ product.description }}</p>
         <ul class="spec-list"><li v-for="spec in product.specs" :key="spec">✦ {{ spec }}</li></ul>
         <div class="buy-row"><div class="quantity-control"><button @click="quantity = Math.max(1,quantity-1)">−</button><span>{{ quantity }}</span><button @click="quantity = Math.min(99,quantity+1)">＋</button></div><button class="primary-button" @click="add">加入购物车 <span>↗</span></button><button class="secondary-button" @click="toggleFavorite(product.id)">{{ isFavorite(product.id) ? '♥ 已收藏' : '♡ 收藏' }}</button></div>
