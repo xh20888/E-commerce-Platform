@@ -1,0 +1,1 @@
+import{c as e,m as t}from"./index-DitcR6mO.js";import{t as n}from"./AdminPagePlaceholder-JSgQY7W6.js";var r={__name:`ProductManage`,setup(r){return(r,i)=>(t(),e(n,{title:`商品管理`,description:`用于商品的新增、查询、修改、删除以及分页筛选。`}))}};export{r as default};
