@@ -1,1 +1,0 @@
-import{c as e,m as t}from"./index-DitcR6mO.js";import{t as n}from"./AdminPagePlaceholder-JSgQY7W6.js";var r={__name:`OrderStatistics`,setup(r){return(r,i)=>(t(),e(n,{title:`订单统计`,description:`后续将统计订单数量和订单金额并展示图表。`}))}};export{r as default};

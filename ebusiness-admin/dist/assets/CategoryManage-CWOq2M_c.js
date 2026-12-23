@@ -1,1 +1,0 @@
-import{c as e,m as t}from"./index-DitcR6mO.js";import{t as n}from"./AdminPagePlaceholder-JSgQY7W6.js";var r={__name:`CategoryManage`,setup(r){return(r,i)=>(t(),e(n,{title:`类型管理`,description:`用于新增、查询、修改和删除商品类型。`}))}};export{r as default};

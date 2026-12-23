@@ -1,1 +1,0 @@
-import{c as e,m as t}from"./index-DitcR6mO.js";import{t as n}from"./AdminPagePlaceholder-JSgQY7W6.js";var r={__name:`SalesStatistics`,setup(r){return(r,i)=>(t(),e(n,{title:`销量统计`,description:`后续将根据订单明细统计商品销量并展示图表。`}))}};export{r as default};
