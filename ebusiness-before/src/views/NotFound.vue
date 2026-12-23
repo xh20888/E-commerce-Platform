@@ -1,25 +1,3 @@
 <template>
-  <div class="not-found">
-    <el-result icon="warning" title="404" sub-title="页面不存在">
-      <template #extra>
-        <el-button type="primary" @click="goHome">返回首页</el-button>
-      </template>
-    </el-result>
-  </div>
+  <section class="not-found glass-panel"><strong>404</strong><h2>这里暂时没有内容</h2><p>这个页面可能已经移动，或者地址输入有误。</p><router-link class="primary-button" to="/">返回首页 <span>↗</span></router-link></section>
 </template>
-
-<script setup>
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
-const goHome = () => router.push('/')
-</script>
-
-<style scoped>
-.not-found {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 50vh;
-}
-</style>

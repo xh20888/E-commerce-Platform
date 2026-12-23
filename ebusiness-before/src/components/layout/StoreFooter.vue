@@ -1,25 +1,9 @@
 <template>
-  <footer class="store-footer">
-    <div class="store-footer__inner">
-      <span>电子商务商城</span>
-      <span>Vue 3 前端项目</span>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>AURORA <span>霓光集</span></strong><p>为日常，收藏一点灵感。</p></div>
+      <div class="footer-links"><router-link to="/products">探索商品</router-link><router-link to="/orders">订单中心</router-link><router-link to="/profile">个人信息</router-link></div>
+      <small>© 2026 AURORA STORE · DEMO EXPERIENCE</small>
     </div>
   </footer>
 </template>
-
-<style scoped>
-.store-footer {
-  border-top: 1px solid #ebeef5;
-  background-color: #fff;
-}
-
-.store-footer__inner {
-  display: flex;
-  justify-content: space-between;
-  max-width: 1200px;
-  padding: 20px;
-  margin: 0 auto;
-  font-size: 13px;
-  color: #909399;
-}
-</style>

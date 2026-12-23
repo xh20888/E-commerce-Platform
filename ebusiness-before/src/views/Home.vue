@@ -1,43 +1,54 @@
 <template>
-  <section class="home-page">
-    <div class="home-hero">
-      <p class="home-hero__eyebrow">Vue 3 电子商务项目</p>
-      <h1>电子商务商城</h1>
-      <p class="home-hero__description">
-        商品浏览、购物车、订单管理等功能将在后续阶段逐步实现。
-      </p>
-      <el-button type="primary" size="large" @click="$router.push('/products')">
-        浏览商品
-      </el-button>
+  <section>
+    <div class="hero glass-panel">
+      <div class="hero-copy">
+        <div class="eyebrow">A LITTLE MORE INSPIRATION</div>
+        <h1>让日常好物<br />成为生活的 <em>高光</em></h1>
+        <p>从设计感单品到提升幸福感的小物件。精选每一份灵感，让喜欢的东西，刚好来到你身边。</p>
+        <div class="hero-actions"><router-link class="primary-button" to="/products">探索精选好物 <span>↗</span></router-link><router-link class="text-link" to="/products">发现本周上新 <span>→</span></router-link></div>
+        <div class="hero-note"><strong>08</strong> CURATED COLLECTIONS <span style="margin:0 10px;color:#8f91ae">·</span> MADE FOR EVERYDAY</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orb"></div>
+        <img class="hero-product" :src="heroProduct.image" :alt="heroProduct.name" />
+        <div class="hero-glass-label"><small>EDITOR'S PICK / 01</small><strong>{{ heroProduct.name }}</strong></div>
+      </div>
     </div>
-    <el-card shadow="never">
-      <el-empty description="首页商品推荐将在阶段 3 实现" />
-    </el-card>
+
+    <div class="value-strip">
+      <div class="value-item"><span class="value-icon">✧</span><div><strong>甄选好物</strong><small>精选品质与设计</small></div></div>
+      <div class="value-item"><span class="value-icon">◈</span><div><strong>安心购物</strong><small>清晰订单与服务</small></div></div>
+      <div class="value-item"><span class="value-icon">⌁</span><div><strong>灵感上新</strong><small>发现生活新提案</small></div></div>
+      <div class="value-item"><span class="value-icon">♡</span><div><strong>收藏喜欢</strong><small>把心动留在这里</small></div></div>
+    </div>
+
+    <section class="section-block">
+      <div class="section-head"><div><div class="eyebrow">SHOP BY MOOD</div><h2>从灵感开始探索</h2><p>找到适合此刻的生活灵感。</p></div><router-link class="text-link" to="/products">全部分类 <span>→</span></router-link></div>
+      <div class="category-grid">
+        <router-link v-for="(item,index) in categories" :key="item.name" class="category-tile glass-panel" :to="{ path:'/products', query:{ category:item.name } }"><span>0{{ index + 1 }} / COLLECTION</span><strong>{{ item.name }}</strong><em>{{ item.symbol }}</em></router-link>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head"><div><div class="eyebrow">CURATED FOR YOU</div><h2>本周人气精选</h2><p>那些值得被认真挑选的日常好物。</p></div><router-link class="text-link" to="/products">浏览全部商品 <span>→</span></router-link></div>
+      <div class="product-grid"><ProductCard v-for="product in featured" :key="product.id" :product="product" /></div>
+    </section>
+    <section class="newsletter glass-panel"><div><div class="eyebrow">STAY INSPIRED</div><h2>把灵感，留在下一次打开。</h2><p>收藏你的心动好物，在订单与个人中心继续探索。</p></div><router-link class="secondary-button" to="/register">加入 AURORA <span>↗</span></router-link></section>
   </section>
 </template>
-
+<script setup>
+import { computed } from 'vue'
+import ProductCard from '@/components/product/ProductCard.vue'
+import { shop } from '@/store/shop'
+const heroProduct = computed(() => shop.products[0])
+const featured = computed(() => shop.products.slice(0, 4))
+const categories = [
+  { name: '数码科技', symbol: '⌘' }, { name: '潮流穿搭', symbol: '✳' }, { name: '家居灵感', symbol: '⌂' }, { name: '生活美学', symbol: '✧' }
+]
+</script>
 <style scoped>
-.home-hero {
-  padding: 40px;
-  margin-bottom: 24px;
-  text-align: center;
-  background: linear-gradient(135deg, #ecf5ff 0%, #f7f8fa 60%, #e6fffb 100%);
-  border-radius: 8px;
-}
-
-.home-hero__eyebrow {
-  margin: 0 0 12px;
-  font-size: 14px;
-  color: #409eff;
-}
-
-.home-hero h1 {
-  margin: 0 0 12px;
-  font-size: 34px;
-}
-
-.home-hero__description {
-  margin: 0 0 24px;
-  color: #6b7280;
-}
+.newsletter { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:30px 34px; margin-top:8px; background:linear-gradient(110deg,rgba(150,133,243,.2),rgba(255,255,255,.1)); }
+.newsletter h2 { margin:10px 0 7px; font-size:22px; }
+.newsletter p { margin:0; color:#d0d3e7; font-size:12px; }
+@media(max-width:600px){.newsletter{align-items:flex-start;flex-direction:column;padding:24px}.newsletter h2{font-size:19px}}
 </style>

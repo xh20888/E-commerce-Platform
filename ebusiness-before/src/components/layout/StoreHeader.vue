@@ -1,73 +1,28 @@
 <template>
-  <header class="store-header">
-    <div class="store-header__inner">
-      <router-link class="store-header__brand" to="/">电商商城</router-link>
-      <nav class="store-header__nav">
+  <header class="site-header glass-panel">
+    <div class="header-inner">
+      <router-link class="brand" to="/" aria-label="AURORA 首页">
+        <span class="brand-mark">A</span><span class="brand-copy"><strong>AURORA</strong><small>霓光集 · CURATED GOODS</small></span>
+      </router-link>
+      <nav class="main-nav" aria-label="主导航">
         <router-link to="/">首页</router-link>
-        <router-link to="/products">商品列表</router-link>
-        <router-link to="/cart">购物车</router-link>
-        <router-link to="/orders">我的订单</router-link>
+        <router-link to="/products">探索好物</router-link>
         <router-link to="/favorites">我的收藏</router-link>
-        <router-link to="/profile">个人信息</router-link>
+        <router-link to="/orders">订单</router-link>
       </nav>
-      <div class="store-header__actions">
-        <router-link to="/login">登录</router-link>
-        <router-link class="store-header__register" to="/register">注册</router-link>
+      <div class="header-actions">
+        <router-link class="icon-link favorite-shortcut" to="/favorites" aria-label="收藏"><span>♡</span></router-link>
+        <router-link class="icon-link cart-shortcut" to="/cart" aria-label="购物车"><span>⌑</span><i v-if="cartCount">{{ cartCount }}</i></router-link>
+        <router-link v-if="!shop.user" class="header-login" to="/login">登录 <span>↗</span></router-link>
+        <router-link v-else class="avatar-link" to="/profile"><span class="avatar">{{ (shop.user.name || 'U').slice(0, 1) }}</span><span class="user-name">{{ shop.user.name }}</span></router-link>
       </div>
+      <button class="mobile-menu" aria-label="打开菜单" @click="menuOpen = !menuOpen">☰</button>
     </div>
+    <div v-if="menuOpen" class="mobile-nav"><router-link to="/products" @click="menuOpen = false">探索好物</router-link><router-link to="/favorites" @click="menuOpen = false">我的收藏</router-link><router-link to="/orders" @click="menuOpen = false">订单</router-link><router-link to="/profile" @click="menuOpen = false">个人信息</router-link></div>
   </header>
 </template>
-
-<style scoped>
-.store-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background-color: #fff;
-  border-bottom: 1px solid #ebeef5;
-}
-
-.store-header__inner {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  max-width: 1200px;
-  height: 64px;
-  padding: 0 20px;
-  margin: 0 auto;
-}
-
-.store-header__brand {
-  font-size: 20px;
-  font-weight: 700;
-  color: #409eff;
-  white-space: nowrap;
-}
-
-.store-header__nav {
-  display: flex;
-  flex: 1;
-  gap: 20px;
-  font-size: 14px;
-  color: #4b5563;
-}
-
-.store-header__nav a:hover,
-.store-header__nav .router-link-active {
-  color: #409eff;
-}
-
-.store-header__actions {
-  display: flex;
-  gap: 12px;
-  font-size: 14px;
-  color: #4b5563;
-}
-
-.store-header__register {
-  padding: 6px 14px;
-  color: #fff;
-  background-color: #409eff;
-  border-radius: 4px;
-}
-</style>
+<script setup>
+import { ref } from 'vue'
+import { shop, cartCount } from '@/store/shop'
+const menuOpen = ref(false)
+</script>

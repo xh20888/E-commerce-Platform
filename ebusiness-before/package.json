@@ -1,8 +1,8 @@
 {
   "name": "ebusiness-before",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "电子商务商城前台",
+  "description": "电子商务商城前台 - 透明玻璃拟态设计",
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build"

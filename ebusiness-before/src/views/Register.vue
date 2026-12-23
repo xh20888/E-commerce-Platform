@@ -1,35 +1,22 @@
 <template>
-  <div class="auth-page">
-    <el-card class="auth-card" shadow="always">
-      <h2>用户注册</h2>
-      <p>阶段 1 已建立注册页面骨架，注册逻辑将在阶段 4 实现。</p>
-      <el-alert
-        title="后续将接入注册表单和数据校验。"
-        type="info"
-        :closable="false"
-        show-icon
-      />
-    </el-card>
-  </div>
+  <section class="auth-layout">
+    <div class="auth-intro"><div class="eyebrow">JOIN THE CLUB</div><h1>让灵感<br /><span style="color:#8be8d7">从此有迹可循。</span></h1><p>创建账户，收藏你的心动清单。每一次探索，都成为更懂自己的生活提案。</p><div class="hero-note"><strong>CURATED GOODS<br />FOR YOUR EVERYDAY</strong></div></div>
+    <form class="auth-card glass-panel" @submit.prevent="submit"><h2>创建账户</h2><p class="auth-subtitle">加入 AURORA 霓光集</p>
+      <div v-if="message" class="form-message">{{ message }}</div>
+      <div class="field"><label for="register-name">昵称</label><input id="register-name" v-model.trim="form.name" autocomplete="name" placeholder="你希望如何称呼你？" required /></div>
+      <div class="field-row"><div class="field"><label for="register-email">邮箱</label><input id="register-email" v-model.trim="form.email" type="email" autocomplete="email" placeholder="name@example.com" required /></div><div class="field"><label for="register-phone">手机号</label><input id="register-phone" v-model.trim="form.phone" inputmode="tel" autocomplete="tel" placeholder="请输入手机号" required /></div></div>
+      <div class="field"><label for="register-password">密码（至少 6 位）</label><input id="register-password" v-model="form.password" type="password" autocomplete="new-password" minlength="6" placeholder="设置登录密码" required /></div>
+      <button class="primary-button auth-submit" type="submit">创建账户 <span>↗</span></button>
+      <p class="auth-switch">已经拥有账户？ <router-link to="/login">返回登录</router-link></p>
+    </form>
+  </section>
 </template>
-
-<style scoped>
-.auth-page {
-  display: flex;
-  justify-content: center;
-  padding: 48px 0;
-}
-
-.auth-card {
-  width: 460px;
-}
-
-.auth-card h2 {
-  margin: 0 0 12px;
-}
-
-.auth-card p {
-  margin: 0 0 20px;
-  color: #6b7280;
-}
-</style>
+<script setup>
+import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { registerUser } from '@/store/shop'
+const router = useRouter()
+const form = reactive({ name: '', email: '', phone: '', password: '' })
+const message = ref('')
+function submit() { if (form.password.length < 6) { message.value = '密码至少需要 6 位。'; return } const result = registerUser(form); if (result.ok) router.push('/profile'); else message.value = result.message }
+</script>
