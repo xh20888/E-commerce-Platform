@@ -1,10 +1,12 @@
 # AURORA 霓光集 · 商城前台
 
-基于原仓库 `ebusiness-before` Vue 3 + Vue Router 工程进行的前台功能实现。后台 `ebusiness-admin` 不在本次改动范围内。
+基于原仓库 `ebusiness-before` Vue 3 + Vue Router 工程进行的前台功能实现，已接入本地 mock API，与后台管理的商品数据联动。
 
 ## 启动
 
-需要 Node.js 16+（推荐 18/20）与 npm。
+需要 Node.js 20.19 或更高版本（当前使用 Node.js 24）与 npm。
+
+推荐在仓库根目录执行 `npm run dev`，一次启动 mock API、后台管理和商城前台。只启动商城时，请先确保 mock API 已在 `http://127.0.0.1:3000` 运行：
 
 ```bash
 cd ebusiness-before
@@ -20,7 +22,21 @@ npm run serve        # 启动开发服务器
 npm run build
 ```
 
-产物在 `dist/`，是纯静态文件，可用任意静态服务器托管（例如 `npx serve dist`）。
+产物在 `dist/`，是纯静态文件，可用任意静态服务器托管（例如 `npx serve dist`）。部署时需将 `/api` 反向代理到 mock API，或通过 `VUE_APP_API_BASE` 指定 API 地址，否则商品数据无法加载。
+
+## 与后台的数据联动
+
+- 商城启动时从 `GET /api/catalog?status=on` 拉取在售商品和类型，并订阅 `GET /api/catalog/stream` 的 SSE 事件。
+- 后台管理修改、新增、删除商品，或者调整上下架状态、商品类型后，商城首页、商品列表、商品详情会自动更新，无需手动刷新页面。
+- 购物车和收藏中已下架或已删除的商品会在同步后自动移除。
+- 商品接口由仓库根目录的 `mock-server` 提供；开发服务器已把 `/api` 代理到 `http://127.0.0.1:3000`。
+- 当前联动范围是商品与类型目录；账户、购物车、收藏和订单仍是浏览器本地演示数据。
+
+## 演示数据说明
+
+商品与商品类型由本地 mock API 提供；购物车、收藏、账户资料和订单仍写入浏览器 `localStorage`，刷新后保留。首次登录可输入任意账号和密码作为演示身份；完成注册后可用注册邮箱/手机号与密码登录。订单提交仅生成本地模拟订单，不连接支付、物流或真实用户 API。
+
+商品图片来自种子数据中的 Unsplash URL，需浏览器可访问外网；没有图片或图片加载失败时使用品牌备用图 `public/product-fallback.svg` 和商品卡片的渐变备用底图。
 
 > 若 `npm run serve` 报 `vue-cli-service: Permission denied`：这是压缩包解压后
 > `node_modules/.bin` 丢失可执行位导致的，执行 `chmod +x node_modules/.bin/*`，
@@ -78,9 +94,3 @@ npm run build
 - 文字改为深蓝 `#213d62`，次要文字 `#4b6488`，直接落在照片上的标题带浅色文字阴影。
 - 不支持 `backdrop-filter` 时降级为 `#edf3f7f2` 实色底。
 - 布局针对桌面、平板与手机宽度做响应式适配。
-
-## 演示数据说明
-
-此版本以本地 mock 商品数据驱动前端交互。购物车、收藏、账户资料和订单写入浏览器 `localStorage`，刷新后保留。首次登录可输入任意账号和密码作为演示身份；完成注册后可用注册邮箱/手机号与密码登录。订单提交仅生成本地模拟订单，不连接支付、物流或真实用户 API。
-
-商品图片使用 Unsplash 图片 URL，需浏览器可访问外网；图片不可用时商品卡片会显示品牌风格的备用底图。

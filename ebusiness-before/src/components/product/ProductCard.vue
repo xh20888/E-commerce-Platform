@@ -9,7 +9,7 @@
       <span class="product-category">{{ product.category }}</span>
       <router-link class="product-name" :to="`/products/${product.id}`">{{ product.name }}</router-link>
       <p class="product-subtitle">{{ product.subtitle }}</p>
-      <div class="product-bottom"><div><strong>{{ currency(product.price) }}</strong><del>{{ currency(product.originalPrice) }}</del></div><button class="quick-add" aria-label="加入购物车" @click="addToCart(product.id)">＋</button></div>
+      <div class="product-bottom"><div><strong>{{ currency(product.price) }}</strong><del v-if="product.originalPrice > product.price">{{ currency(product.originalPrice) }}</del></div><button class="quick-add" aria-label="加入购物车" @click="addToCart(product.id)">＋</button></div>
     </div>
   </article>
 </template>

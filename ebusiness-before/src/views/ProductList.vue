@@ -22,13 +22,16 @@ import { useRoute } from 'vue-router'
 import ProductCard from '@/components/product/ProductCard.vue'
 import { shop } from '@/store/shop'
 const route = useRoute()
-const categories = ['数码科技','潮流穿搭','家居灵感','生活美学']
+const categories = computed(() => shop.categories)
 const ranges = [{label:'全部价格',min:0,max:Infinity},{label:'¥0 - ¥199',min:0,max:199},{label:'¥200 - ¥599',min:200,max:599},{label:'¥600 以上',min:600,max:Infinity}]
 const selectedCategory = ref(route.query.category || '')
 const selectedRange = ref('全部价格')
 const keyword = ref('')
 const sortBy = ref('default')
 watch(() => route.query.category, (value) => { selectedCategory.value = value || '' })
+watch(categories, (list) => {
+  if (selectedCategory.value && !list.includes(selectedCategory.value)) selectedCategory.value = ''
+})
 const filteredProducts = computed(() => {
   const range = ranges.find((item) => item.label === selectedRange.value) || ranges[0]
   const result = shop.products.filter((product) => (!selectedCategory.value || product.category === selectedCategory.value) && product.price >= range.min && product.price <= range.max && (!keyword.value || `${product.name} ${product.subtitle} ${product.category}`.toLowerCase().includes(keyword.value.toLowerCase())))
