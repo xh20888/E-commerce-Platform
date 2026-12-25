@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AdminLayout from '@/components/layout/AdminLayout.vue'
+import { isAuthenticated } from '@/stores/auth'
 
 const routes = [
   {
@@ -12,6 +13,7 @@ const routes = [
     path: '/',
     component: AdminLayout,
     redirect: '/products',
+    meta: { requiresAuth: true },
     children: [
       {
         path: 'categories',
@@ -56,6 +58,20 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes
+})
+
+router.beforeEach((to) => {
+  const loggedIn = isAuthenticated.value
+
+  if (to.name === 'AdminLogin') {
+    return loggedIn ? { path: '/products' } : true
+  }
+
+  if (to.matched.some((record) => record.meta.requiresAuth) && !loggedIn) {
+    return { name: 'AdminLogin', query: { redirect: to.fullPath } }
+  }
+
+  return true
 })
 
 router.afterEach((to) => {
