@@ -1,0 +1,11 @@
+{
+  "name": "ebusiness-mock-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "电子商务平台本地 mock API：商品/类型数据与实时变更推送",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}

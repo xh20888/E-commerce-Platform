@@ -1,6 +1,6 @@
 # 电子商务平台前端
 
-基于 Vue 3 的电子商务平台前端项目，包含后台管理系统和商城前台两个独立工程。
+基于 Vue 3 的电子商务平台前端项目，包含后台管理系统、商城前台两个独立工程和一个本地 mock API 服务。后台修改商品或商品类型后，商城前台会通过 SSE 实时更新，无需刷新页面。
 
 ## 项目结构
 
@@ -8,6 +8,8 @@
 ecommerce-frontend/
 ├─ ebusiness-admin/     # 后台管理项目，Vite 构建
 ├─ ebusiness-before/    # 商城前台项目，Vue CLI 构建
+├─ mock-server/         # 本地 mock API，商品/类型数据与 SSE 推送
+├─ scripts/             # 一键启动脚本
 ├─ docs/                # 设计文档（待补充）
 └─ README.md
 ```
@@ -19,7 +21,7 @@ ecommerce-frontend/
 
 ## 安装依赖
 
-两个项目需要分别安装依赖：
+两个前端项目需要分别安装依赖；mock API 使用 Node.js 内置模块，无需额外安装依赖：
 
 ```bash
 cd ebusiness-admin
@@ -31,43 +33,67 @@ npm install
 
 ## 本地启动
 
-### 后台管理
+### 一键启动（推荐）
+
+在仓库根目录执行：
 
 ```bash
-cd ebusiness-admin
 npm run dev
 ```
 
-默认访问地址：<http://localhost:5173>
+脚本会依次启动：
 
-### 商城前台
+- 本地 mock API：<http://127.0.0.1:3000>
+- 后台管理：<http://localhost:5173>
+- 商城前台：<http://localhost:8080>
+
+按 `Ctrl+C` 可以一次停止三个服务。
+
+### 分别启动
 
 ```bash
+# 终端 1：mock API
+node mock-server/server.js
+
+# 终端 2：后台管理
+cd ebusiness-admin
+npm run dev
+
+# 终端 3：商城前台
 cd ebusiness-before
 npm run serve
 ```
 
-默认访问地址：<http://localhost:8080>
+默认访问地址：后台 <http://localhost:5173>，商城 <http://localhost:8080>。
+
+## 商品数据联动
+
+- 后台商品与类型的新增、编辑、删除、上下架都会请求 `/api`；`ebusiness-admin` 和 `ebusiness-before` 的开发服务器会把 `/api` 代理到 `http://127.0.0.1:3000`。
+- 商品和类型数据由 `mock-server` 维护，并持久化到 `mock-server/data/catalog.json`（首次启动自动生成）。
+- 商城启动时拉取所有在售商品，同时订阅 `/api/catalog/stream` 的 SSE 事件。后台发生商品或类型变更后，首页、商品列表、商品详情、购物车中的失效商品会自动同步。
+- 订单演示数据、购物车、收藏和登录状态仍保存在各自浏览器的 localStorage 中；当前打通的是商品与类型目录，后台订单管理与商城订单尚未共用同一份数据。
+- 生产部署时，需要把 `/api` 反向代理到 mock API，或分别通过环境变量 `VITE_API_BASE`（后台）和 `VUE_APP_API_BASE`（商城）指向 API 地址；也可以把 `mock-server` 替换为真实后端，只要保持上述接口结构即可。
 
 ## 构建
 
 ```bash
-cd ebusiness-admin
-npm run build
+# 后台管理
+npm run build:admin
 
-cd ../ebusiness-before
-npm run build
+# 商城前台
+npm run build:shop
 ```
+
+也可以分别进入两个项目执行 `npm run build`。
 
 ## 当前阶段
 
-阶段 1：工程底座已完成。
-
-- 两个项目已可独立启动和构建
-- 已接入 Vue Router、Element Plus
-- 后台管理页面、商城前台页面均已建立占位路由
-- 页面布局、全局样式和基础组件骨架已就绪
-- mock 数据和模拟接口将在后续阶段实现
+- 两个前端项目已接入本地 mock API，可独立启动和构建
+- 后台管理已完成管理员登录、类型管理、商品管理、订单管理、销量统计和订单统计页面
+- 后台商品/类型数据与商城商品目录已打通，后台修改后会实时同步到商城前台
+- 订单演示数据、购物车、收藏和登录状态仍使用浏览器 localStorage 持久化
+- 后台演示账号：`admin`，密码：`123456`；未登录访问后台会跳转到登录页
+- 商城前台页面与本地演示交互已完成
 
 ## 页面路由
 
