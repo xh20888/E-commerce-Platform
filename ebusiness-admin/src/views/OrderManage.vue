@@ -151,97 +151,11 @@
 </template>
 
 <script>
-import { DEFAULT_ORDERS, ORDER_STORAGE_KEY } from '@/mock/orders'
 import { ORDER_STATUS_MAP, ORDER_STATUS_OPTIONS } from '@/utils/order'
+import { getOrderList as queryOrders, getOrder, shipOrder, deleteOrder, resetOrders } from '@/api/order'
 
 const STATUS_MAP = ORDER_STATUS_MAP
 const STATUS_OPTIONS = ORDER_STATUS_OPTIONS
-
-const MOCK_DELAY = 150
-const STORAGE_KEY = ORDER_STORAGE_KEY
-
-function clone(value) {
-  return JSON.parse(JSON.stringify(value))
-}
-
-function mockResolve(value) {
-  return new Promise((resolve) => {
-    setTimeout(() => resolve(clone(value)), MOCK_DELAY)
-  })
-}
-
-function readOrders() {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (raw) {
-    try {
-      const parsed = JSON.parse(raw)
-      if (Array.isArray(parsed)) return parsed
-    } catch {}
-  }
-  const defaults = clone(DEFAULT_ORDERS)
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(defaults))
-  return defaults
-}
-
-function writeOrders(orders) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(orders))
-}
-
-function queryOrders(params = {}) {
-  const { keyword = '', status = '', page = 1, pageSize = 5 } = params
-  const text = keyword.trim().toLowerCase()
-  let orders = readOrders()
-
-  if (status) {
-    orders = orders.filter((order) => order.status === status)
-  }
-
-  if (text) {
-    orders = orders.filter((order) => {
-      const matchOrderNo = order.orderNo.toLowerCase().includes(text)
-      const matchBuyer = order.buyer.toLowerCase().includes(text)
-      const matchPhone = order.phone.includes(text)
-      const matchProduct = order.items.some((item) => item.productName.toLowerCase().includes(text))
-      return matchOrderNo || matchBuyer || matchPhone || matchProduct
-    })
-  }
-
-  orders = [...orders].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-
-  const total = orders.length
-  const start = (page - 1) * pageSize
-  return mockResolve({ list: orders.slice(start, start + pageSize), total, page, pageSize })
-}
-
-function getOrder(id) {
-  return mockResolve(readOrders().find((order) => String(order.id) === String(id)) || null)
-}
-
-function shipOrder(id) {
-  const orders = readOrders()
-  const index = orders.findIndex((order) => String(order.id) === String(id))
-  if (index === -1) return Promise.reject(new Error('订单不存在'))
-  if (orders[index].status === 'paid') {
-    orders[index] = { ...orders[index], status: 'shipped' }
-    writeOrders(orders)
-    return mockResolve(orders[index])
-  }
-  return Promise.reject(new Error('只有待发货订单可以发货'))
-}
-
-function deleteOrder(id) {
-  const orders = readOrders()
-  const next = orders.filter((order) => String(order.id) !== String(id))
-  if (next.length === orders.length) return Promise.reject(new Error('订单不存在'))
-  writeOrders(next)
-  return mockResolve({ id })
-}
-
-function resetOrders() {
-  const defaults = clone(DEFAULT_ORDERS)
-  writeOrders(defaults)
-  return mockResolve({ total: defaults.length })
-}
 </script>
 
 <script setup>

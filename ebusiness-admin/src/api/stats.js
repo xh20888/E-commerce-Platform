@@ -1,7 +1,6 @@
 import { apiGet } from './http'
-import { DEFAULT_ORDERS, ORDER_STORAGE_KEY } from '@/mock/orders'
 import { ORDER_STATUS_MAP } from '@/utils/order'
-import { mockResolve, readCollection } from '@/utils/storage'
+import { mockResolve } from '@/utils/storage'
 
 const DEAL_STATUSES = ['paid', 'shipped', 'completed']
 
@@ -13,12 +12,13 @@ function isDealOrder(order) {
   return DEAL_STATUSES.includes(order.status)
 }
 
-function readOrders() {
-  return readCollection(ORDER_STORAGE_KEY, DEFAULT_ORDERS)
+async function readOrders() {
+  const result = await apiGet('/orders', { page: 1, pageSize: 100 })
+  return result.list || []
 }
 
-export function getOrderStatistics() {
-  const orders = readOrders()
+export async function getOrderStatistics() {
+  const orders = await readOrders()
   const dealOrders = orders.filter(isDealOrder)
 
   const totalAmount = roundAmount(
@@ -75,7 +75,7 @@ export function getOrderStatistics() {
 
 export async function getSalesStatistics() {
   const catalog = await apiGet('/catalog')
-  const orders = readOrders().filter(isDealOrder)
+  const orders = (await readOrders()).filter(isDealOrder)
   const products = catalog.products || []
 
   const productMap = new Map(products.map((product) => [String(product.id), product]))
