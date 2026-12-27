@@ -49,3 +49,14 @@ data: {"version":1}
 ```
 
 任意商品或类型的新增、修改、删除、恢复都会广播 `catalog-changed`。商城收到事件后重新请求 `/api/catalog?status=on`，因此首页、列表和详情能自动更新。
+
+
+## 订单接口
+
+- `GET /api/orders`：分页查询订单，支持 `keyword`、`status`、`page`、`pageSize`。
+- `POST /api/orders`：创建订单。
+- `GET /api/orders/:id`：查询订单详情。
+- `PUT /api/orders/:id`：更新订单状态。
+- `DELETE /api/orders/:id`：删除订单。
+- `POST /api/orders/reset`：清空订单。
+- 订单数据保存在 `mock-server/data/orders.json`，服务重启后仍保留。

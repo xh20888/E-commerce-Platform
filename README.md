@@ -8,7 +8,7 @@
 ecommerce-frontend/
 ├─ ebusiness-admin/     # 后台管理项目，Vite 构建
 ├─ ebusiness-before/    # 商城前台项目，Vue CLI 构建
-├─ mock-server/         # 本地 mock API，商品/类型数据与 SSE 推送
+├─ mock-server/         # 本地 mock API，商品/类型/订单数据与 SSE 推送
 ├─ scripts/             # 一键启动脚本
 ├─ docs/                # 设计文档（待补充）
 └─ README.md
@@ -71,7 +71,7 @@ npm run serve
 - 后台商品与类型的新增、编辑、删除、上下架都会请求 `/api`；`ebusiness-admin` 和 `ebusiness-before` 的开发服务器会把 `/api` 代理到 `http://127.0.0.1:3000`。
 - 商品和类型数据由 `mock-server` 维护，并持久化到 `mock-server/data/catalog.json`（首次启动自动生成）。
 - 商城启动时拉取所有在售商品，同时订阅 `/api/catalog/stream` 的 SSE 事件。后台发生商品或类型变更后，首页、商品列表、商品详情、购物车中的失效商品会自动同步。
-- 订单演示数据、购物车、收藏和登录状态仍保存在各自浏览器的 localStorage 中；当前打通的是商品与类型目录，后台订单管理与商城订单尚未共用同一份数据。
+- 订单由本地 mock API 统一创建、查询和更新，并持久化到 `mock-server/data/orders.json`；商城购物车、收藏和登录状态仍保存在浏览器 localStorage 中。
 - 生产部署时，需要把 `/api` 反向代理到 mock API，或分别通过环境变量 `VITE_API_BASE`（后台）和 `VUE_APP_API_BASE`（商城）指向 API 地址；也可以把 `mock-server` 替换为真实后端，只要保持上述接口结构即可。
 
 ## 构建
@@ -91,7 +91,7 @@ npm run build:shop
 - 两个前端项目已接入本地 mock API，可独立启动和构建
 - 后台管理已完成管理员登录、类型管理、商品管理、订单管理、销量统计和订单统计页面
 - 后台商品/类型数据与商城商品目录已打通，后台修改后会实时同步到商城前台
-- 订单演示数据、购物车、收藏和登录状态仍使用浏览器 localStorage 持久化
+- 订单通过共享 Mock API 持久化；购物车、收藏和登录状态仍使用浏览器 localStorage
 - 后台演示账号：`admin`，密码：`123456`；未登录访问后台会跳转到登录页
 - 商城前台页面与本地演示交互已完成
 

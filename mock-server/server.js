@@ -16,6 +16,7 @@ import {
   updateCategory,
   updateProduct
 } from './catalog-store.js'
+import { initOrderStore, listOrders, getOrder, createOrder, updateOrder, deleteOrder, resetOrders } from './order-store.js'
 
 const HOST = process.env.HOST || '127.0.0.1'
 const PORT = Number(process.env.PORT) || 3000
@@ -128,6 +129,45 @@ const server = createServer(async (req, res) => {
       return
     }
 
+    if (pathname === '/api/orders') {
+      if (req.method === 'GET') {
+        sendJson(res, 200, listOrders({
+          keyword: url.searchParams.get('keyword') || '',
+          status: url.searchParams.get('status') || '',
+          page: url.searchParams.get('page') || 1,
+          pageSize: url.searchParams.get('pageSize') || 10
+        }))
+        return
+      }
+      if (req.method === 'POST') {
+        const order = await createOrder(await readBody(req))
+        sendJson(res, 201, order)
+        return
+      }
+    }
+
+    if (pathname === '/api/orders/reset' && req.method === 'POST') {
+      sendJson(res, 200, await resetOrders())
+      return
+    }
+
+    const orderMatch = pathname.match(/^\/api\/orders\/([^/]+)$/)
+    if (orderMatch) {
+      if (req.method === 'GET') {
+        const order = getOrder(decodeURIComponent(orderMatch[1]))
+        sendJson(res, order ? 200 : 404, order || { message: '订单不存在' })
+        return
+      }
+      if (req.method === 'PUT') {
+        sendJson(res, 200, await updateOrder(decodeURIComponent(orderMatch[1]), await readBody(req)))
+        return
+      }
+      if (req.method === 'DELETE') {
+        sendJson(res, 200, await deleteOrder(decodeURIComponent(orderMatch[1])))
+        return
+      }
+    }
+
     if (pathname === '/api/categories') {
       if (req.method === 'GET') {
         sendJson(
@@ -223,8 +263,8 @@ const server = createServer(async (req, res) => {
     if (!(error instanceof HttpError)) {
       console.error('[mock-api] 请求处理失败：', error)
     }
-    sendJson(res, error instanceof HttpError ? error.status : 500, {
-      message: error instanceof HttpError ? error.message : '服务内部错误'
+    sendJson(res, error instanceof HttpError ? error.status : (error.status || 500), {
+      message: error instanceof HttpError || error.status ? error.message : '服务内部错误'
     })
   }
 })
@@ -241,6 +281,7 @@ const heartbeat = setInterval(() => {
 heartbeat.unref()
 
 await initCatalogStore()
+await initOrderStore()
 
 server.on('error', (error) => {
   if (error.code === 'EADDRINUSE') {
